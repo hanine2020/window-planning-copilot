@@ -62,7 +62,7 @@ def plan_table(df):
 
 
 # ------------------------------------------------------------------ sidebar
-st.sidebar.title("🪟 Window Planning Copilot")
+st.sidebar.title("Window Planning Copilot")
 page = st.sidebar.radio("Page", ["Overview", "Planner", "Promise check", "As-is vs to-be", "About & method"])
 today = st.sidebar.slider("Today is working day", 1, 10, 2,
                           help="Work that started before today is frozen (BR-06).")

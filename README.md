@@ -2,7 +2,7 @@
 
 **Capacity-aware production planning for a made-to-order window factory: a systems analysis case study with a working prototype.**
 
-**▶ [Live app](https://YOUR-APP.streamlit.app)** · **[Case study page](https://hanine2020.github.io/window-planning-copilot/)** · **[Analysis docs](docs/)** · [LinkedIn](https://www.linkedin.com/in/haneen-djebbi/)
+**▶ [Live app](https://window-planning-copilot.streamlit.app/)** · **[Case study page](https://hanine2020.github.io/window-planning-copilot/)** · **[Analysis docs](docs/)** · [LinkedIn](https://www.linkedin.com/in/haneen-djebbi/)
 
 > **Disclaimer:** independent portfolio exercise. *NorthPane Windows* is fictional and all data is synthetic.
 > Not based on, and makes no claims about, any real company's systems, data or processes.
