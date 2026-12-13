@@ -61,7 +61,6 @@ flowchart LR
 | 08 | [Solution options](docs/08-solution-options.md) | Options analysis and MVP |
 | 09 | [UAT](docs/09-uat-test-scenarios.md) | 12 test scenarios and results |
 | 10 | [Success metrics](docs/10-success-metrics.md) | How to check the problem is solved |
-| 11 | [AI usage log](docs/11-ai-usage-log.md) | Where AI helped and what I corrected |
 
 ## Run it locally
 ```bash

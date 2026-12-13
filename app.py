@@ -195,6 +195,6 @@ else:
   remakes get top priority and new IGUs (BR-07).
 - **Limitations:** synthetic data, deterministic times, one machine per station, no setup times.
 - **Docs:** problem statement, stakeholders, process maps, user stories, business rules, exceptions,
-  data flows, options analysis, UAT and AI log are in the [docs folder]({REPO}/tree/main/docs).
+  data flows, options analysis, and UAT are in the [docs folder]({REPO}/tree/main/docs).
 """)
     st.caption(DISCLAIMER)
