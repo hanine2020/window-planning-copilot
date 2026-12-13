@@ -1,0 +1,11 @@
+release_id,project,family,units,glazing,igu_eta_day,due_day,priority
+R01,Maple Senior Living - Bldg A,PVC_WINDOW,78,TRIPLE,1,7,2
+R04,Cedar Student Housing - Phase 1,PVC_WINDOW,91,DOUBLE,3,10,1
+R02,Maple Senior Living - Bldg B,PVC_WINDOW,58,TRIPLE,2,7,2
+R06,Lakeview Apartments - Tower 1,PVC_WINDOW,72,TRIPLE,4,12,2
+R03,Harbor Hotel - Floors 1-4,ALU_WINDOW,52,DOUBLE,2,10,3
+R05,Cedar Student Housing - Balconies,PVC_DOOR,31,DOUBLE,3,10,1
+R08,Pine Ridge Retrofit,PVC_WINDOW,46,DOUBLE,5,12,1
+R07,Harbor Hotel - Lobby,ALU_WINDOW,23,TRIPLE,4,10,3
+R09,Lakeview Apartments - Balconies,PVC_DOOR,26,TRIPLE,6,15,2
+R10,Birch Clinic,ALU_WINDOW,39,DOUBLE,6,15,2

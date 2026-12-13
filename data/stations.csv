@@ -1,0 +1,9 @@
+station,name,hours_per_day
+SAW,Profile cutting saw,16
+MACH,Reinforcement and machining,16
+WELD,4-head PVC welder,16
+CRIMP,Aluminium corner crimping,16
+CLEAN,Corner cleaning,16
+HW,Hardware fitting,16
+GLAZE,Glazing line,16
+QC,Quality check and packing,16

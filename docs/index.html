@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window Planning Copilot · Case study</title>
+<style>
+  :root { --ink:#1b2b27; --muted:#5b6b66; --line:#dfe6e3; --bg:#f6f8f7; --accent:#1f6f5c; --warn:#b5542b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
+  header { background:var(--ink); color:#fff; padding:56px 24px 48px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header .wrap { padding:0; }
+  .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:12px; color:#9fd3c4; }
+  h1 { font-size:clamp(28px,4vw,42px); line-height:1.15; margin:10px 0 14px; max-width:820px; }
+  header p { color:#d5e2de; max-width:760px; margin:0 0 24px; }
+  .btn { display:inline-block; padding:10px 18px; border-radius:8px; font-weight:600; text-decoration:none; margin:0 10px 10px 0; }
+  .btn.primary { background:#2fa184; color:#fff; } .btn.ghost { border:1px solid #6f8a83; color:#fff; }
+  .note { font-size:13px; color:#a9bdb7; margin-top:14px; }
+  section { padding:44px 0; border-bottom:1px solid var(--line); }
+  h2 { font-size:24px; margin:0 0 6px; } .sub { color:var(--muted); margin:0 0 22px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .card { border:1px solid var(--line); border-radius:12px; padding:18px; background:#fff; }
+  .card h3 { margin:0 0 6px; font-size:16px; } .card p { margin:0; color:var(--muted); font-size:14px; }
+  .kpi { font-size:34px; font-weight:700; color:var(--accent); } .kpi.bad { color:var(--warn); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--bg); font-weight:600; }
+  .tag { display:inline-block; font-size:12px; padding:2px 8px; border-radius:20px; background:#e3f1ec; color:var(--accent); font-weight:600; }
+  .tag.no { background:#f6e7df; color:var(--warn); }
+  img.shot { width:100%; border:1px solid var(--line); border-radius:12px; }
+  .mermaid { background:var(--bg); border-radius:12px; padding:16px; overflow-x:auto; }
+  ol.steps li { margin-bottom:8px; }
+  footer { padding:28px 0 48px; color:var(--muted); font-size:13px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">IT systems analysis case study · Production planning</div>
+    <h1>Capacity-aware production planning for a made-to-order window factory</h1>
+    <p>A one-day analysis and prototype by <strong>Haneen Djebbi</strong>: from a planning problem to user stories,
+       business rules, exception handling, an options analysis, UAT and a working Streamlit app.</p>
+    <a class="btn primary" href="https://YOUR-APP.streamlit.app" target="_blank">▶ Open the live app</a>
+    <a class="btn ghost" href="https://github.com/YOUR-USERNAME/window-planning-copilot" target="_blank">View the repository</a>
+    <a class="btn ghost" href="https://github.com/YOUR-USERNAME/window-planning-copilot/tree/main/docs" target="_blank">Read the analysis docs</a>
+    <div class="note">NorthPane Windows is fictional and all data is synthetic. Not based on any real company's systems, data or processes.</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>The business problem</h2>
+    <p class="sub">Loading dates are promised with fixed lead times. The spreadsheet plan doesn't see three weekly exceptions.</p>
+    <div class="grid">
+      <div class="card"><h3>🧊 Late glass (IGUs)</h3><p>Glazing waits, frames pile up, the container date is missed and the project manager hears about it late.</p></div>
+      <div class="card"><h3>⚡ Rush orders</h3><p>A release jumps the queue at the bottleneck. Other releases slip, but nobody tells their project managers.</p></div>
+      <div class="card"><h3>🔧 Machine breakdowns</h3><p>The planner re-plans by hand for 1–2 hours and the new dates are guesses.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What the prototype shows (synthetic order book, 10 releases)</h2>
+    <p class="sub">Same orders, same capacity. Only the planning rule and constraints change.</p>
+    <div class="grid">
+      <div class="card"><div class="kpi bad">70%</div><p>on time with the as-is first-come-first-served rule</p></div>
+      <div class="card"><div class="kpi">100%</div><p>on time with the to-be rule (due date first, IGU dates as a constraint)</p></div>
+      <div class="card"><div class="kpi bad">4</div><p>releases slip after one 12-hour welder breakdown, and the app lists them in seconds</p></div>
+      <div class="card"><div class="kpi bad">5</div><p>releases pay for one rush order. This is visible before anyone approves it</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>To-be process</h2>
+    <p class="sub">Promise with capacity, then handle exceptions with a freeze rule and reason codes.</p>
+    <pre class="mermaid">
+flowchart LR
+  B1[Release approved] --> B2[Check IGU arrival date]
+  B2 --> B3[Finite capacity check per station]
+  B3 --> B4{Loadable by requested day}
+  B4 -- Yes --> B5[Propose Tue or Fri loading day]
+  B4 -- No --> B6[Show earliest day and limiting factor]
+  B6 --> B7[Planner and PM agree]
+  B5 --> B8[Date confirmed]
+  B7 --> B8
+  B8 --> B9{Exception entered}
+  B9 -- IGU delay, rush, breakdown, remake --> B10[Re-plan, started work frozen]
+  B10 --> B11[Moved releases with reason code]
+  B11 --> B12[PMs notified]
+    </pre>
+  </section>
+
+  <section>
+    <h2>The app</h2>
+    <p class="sub">Type what happened on the shop floor. The copilot validates it, re-plans and explains what moved.</p>
+    <img class="shot" src="img/planner.png" alt="Planner page with Gantt chart after a rush order">
+    <div class="grid" style="margin-top:16px">
+      <img class="shot" src="img/promise.png" alt="Promise check page">
+      <img class="shot" src="img/asis.png" alt="As-is vs to-be comparison">
+    </div>
+  </section>
+
+  <section>
+    <h2>Options analysis: not everything needs a new feature</h2>
+    <table>
+      <tr><th>Option</th><th>What</th><th>Effort</th><th>Decision</th></tr>
+      <tr><td>A. Process change</td><td>Rush orders need approval from PMs whose releases slip; daily exception review</td><td>Low</td><td><span class="tag">Do now</span></td></tr>
+      <tr><td>B. Configuration</td><td>Routing times, station hours and IGU dates kept as master data</td><td>Low–Medium</td><td><span class="tag">Do now</span></td></tr>
+      <tr><td>C. Automation</td><td>Nightly "at risk" list when IGU dates or load threaten a promise</td><td>Medium</td><td><span class="tag">MVP</span></td></tr>
+      <tr><td>D. New feature</td><td>Interactive re-plan and promise check (this prototype)</td><td>High</td><td><span class="tag no">Phase 2</span></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>What's in the analysis pack</h2>
+    <ol class="steps">
+      <li>Problem statement with baseline and targets</li>
+      <li>Stakeholders and discovery questions</li>
+      <li>As-is and to-be process maps</li>
+      <li>6 user stories with Given/When/Then acceptance criteria</li>
+      <li>10 business rules, each linked to the code that enforces it</li>
+      <li>7 exception scenarios with results from the prototype</li>
+      <li>Data flows between modules</li>
+      <li>Options analysis and MoSCoW MVP</li>
+      <li>12 UAT scenarios (also automated as tests)</li>
+      <li>Post-release success metrics</li>
+      <li>AI usage and validation log</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="wrap">
+  Built by Haneen Djebbi · Python, Streamlit, Plotly · Inspired by the structure of
+  <a href="https://github.com/Muat01/production-scheduling-copilot">Muat01/production-scheduling-copilot</a> (MIT).
+  All companies and data are fictional.
+</footer>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+</script>
+</body>
+</html>
