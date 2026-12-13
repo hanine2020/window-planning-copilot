@@ -12,7 +12,7 @@ st.set_page_config(page_title="Window Planning Copilot", page_icon="🪟", layou
 
 DISCLAIMER = ("Independent portfolio exercise. NorthPane Windows is fictional and all data is "
               "synthetic. Not based on any real company's systems, data or processes.")
-REPO = "https://github.com/YOUR-USERNAME/window-planning-copilot"
+REPO = "https://github.com/hanine2020/window-planning-copilot"
 
 
 @st.cache_data
