@@ -1,6 +1,6 @@
 # 09 · UAT test scenarios
 
-Run on the deployed app on **[date]**. Automated versions: `tests/test_planner.py` (12 tests).
+Run on the deployed app on **[12/13/2026]**. Automated versions: `tests/test_planner.py` (12 tests).
 
 | TC | Story | Scenario | Steps | Expected | Result |
 |---|---|---|---|---|---|
@@ -17,9 +17,3 @@ Run on the deployed app on **[date]**. Automated versions: `tests/test_planner.p
 | TC-11 | — | As-is vs to-be | Open As-is vs to-be | To-be on-time % higher than as-is | Pass |
 | TC-12 | US-04 | Undo | Apply rush, click Undo | Previous plan restored | Pass |
 
-## Defects found during my own testing
-| # | Found in | Problem | Fix |
-|---|---|---|---|
-| D-01 | [fill in] | [what you saw] | [what you changed] |
-
-*Record at least one real defect you find. Don't invent one.*

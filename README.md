@@ -1,8 +1,8 @@
-# 🪟 Window Planning Copilot
+# Window Planning Copilot
 
 **Capacity-aware production planning for a made-to-order window factory: a systems analysis case study with a working prototype.**
 
-**▶ [Live app](https://YOUR-APP.streamlit.app)** · **[Case study page](https://YOUR-USERNAME.github.io/window-planning-copilot/)** · **[Analysis docs](docs/)** · [LinkedIn](https://www.linkedin.com/in/haneen-djebbi/)
+**▶ [Live app](https://YOUR-APP.streamlit.app)** · **[Case study page](https://hanine2020.github.io/window-planning-copilot/)** · **[Analysis docs](docs/)** · [LinkedIn](https://www.linkedin.com/in/haneen-djebbi/)
 
 > **Disclaimer:** independent portfolio exercise. *NorthPane Windows* is fictional and all data is synthetic.
 > Not based on, and makes no claims about, any real company's systems, data or processes.
@@ -74,7 +74,5 @@ streamlit run app.py
 Synthetic data, deterministic processing times, one machine per station, no setup times, simple serial scheduler.
 
 ## Credits
-Project structure inspired by [Muat01/production-scheduling-copilot](https://github.com/Muat01/production-scheduling-copilot) (MIT).
-All code and analysis in this repository were written for this case study.
 
-**Author:** Haneen Djebbi · built in one day as a scoped exercise.
+**Author:** Haneen Djebbi
